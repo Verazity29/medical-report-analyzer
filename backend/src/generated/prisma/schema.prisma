@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model MedicalReport {
+  id               String @id @default(uuid())
+  fileName         String
+  fileType         String
+  filePath         String
+  extractionMethod String
+  extractedText    String @db.Text
+  totalPages       Int
+  medicalData      Json?
+  processingStatus String @default("PENDING")
+
+  analysisData   Json?
+  analysisStatus String    @default("PENDING")
+  analyzedAt     DateTime?
+
+  aiExplanationData Json?
+  explanationStatus String    @default("PENDING")
+  explainedAt       DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
